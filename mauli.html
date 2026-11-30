@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauli Enterprise | Trustful RO Filter & Home Service Repairing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Crisp Service Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        aqua: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle water ripple & card elevation transitions */
+        .service-card {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(2, 132, 199, 0.12), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+        }
+        .hero-pattern {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-aqua-500 selection:text-white">
+
+    <!-- Top Quick Notice / Easy-to-Edit Contact Banner -->
+    <div class="bg-aqua-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-4">
+            <span class="font-medium flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-aqua-200"></i>
+                100% Trustful Work &amp; Genuine RO Spare Parts
+            </span>
+            <span class="hidden sm:inline text-aqua-400">|</span>
+            <span>Proprietor: <strong class="font-semibold text-aqua-100">Somnath Hushare</strong></span>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-aqua-500 to-aqua-700 flex items-center justify-center text-white shadow-md shadow-aqua-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-droplet text-lg sm:text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 block leading-none">
+                            Mauli <span class="text-aqua-600">Enterprise</span>
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">
+                            RO Filter &amp; Home Service
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-semibold text-slate-600 hover:text-aqua-600 transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-aqua-600 transition-colors">Services</a>
+                    <a href="#why-us" class="text-sm font-semibold text-slate-600 hover:text-aqua-600 transition-colors">Why Us</a>
+                    <a href="#book-service" class="text-sm font-semibold text-slate-600 hover:text-aqua-600 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Call Now CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="tel:xxxxxxx" class="inline-flex items-center gap-2 bg-aqua-600 hover:bg-aqua-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm shadow-aqua-600/20 transition-all active:scale-95">
+                        <i class="fa-solid fa-phone-volume animate-pulse"></i>
+                        <span>Call Now</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-aqua-50 hover:text-aqua-600">Home</a>
+            <a href="#services" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-aqua-50 hover:text-aqua-600">Services</a>
+            <a href="#why-us" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-aqua-50 hover:text-aqua-600">Why Us</a>
+            <a href="#book-service" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-aqua-50 hover:text-aqua-600">Book Home Service</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-pattern relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-aqua-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-aqua-200 shadow-sm text-aqua-700 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Our Promise: 100% Trustful Work</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-slate-900 tracking-tight leading-[1.15] mb-5">
+                        Trustful Work &amp; <span class="text-aqua-600">Pure Water Solutions</span> at Your Doorstep
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Welcome to <strong class="text-slate-800">Mauli Enterprise</strong>. Led by <strong class="text-aqua-700">Somnath Hushare</strong>, we provide fast, honest, and reliable RO filter repairing, new RO machine installation, and doorstep home service for your family's health.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 sm:gap-4 mb-8">
+                        <a href="#book-service" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-aqua-600 hover:bg-aqua-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-aqua-600/25 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-wrench"></i>
+                            <span>Book Home Service</span>
+                        </a>
+                        <a href="tel:xxxxxxx" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border-2 border-aqua-200 font-semibold px-7 py-3.5 rounded-2xl shadow-sm transition-all hover:border-aqua-400">
+                            <i class="fa-solid fa-phone text-aqua-600"></i>
+                            <span>Call: xxxxxxx</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick WhatsApp & Trust Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-sm text-slate-600 pt-2">
+                        <a href="https://wa.me/xxxxxxx?text=Hello%20Mauli%20Enterprise,%20I%20need%20RO%20filter%20service." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-700 font-semibold hover:underline">
+                            <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                        <span class="hidden sm:inline text-slate-300">•</span>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-house-circle-check text-aqua-600"></i>
+                            <span>Same-Day Home Visit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Feature Card & Owner Profile -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-aqua-900/5 border border-aqua-100 relative">
+                        <!-- Decorative Water Drop Badge -->
+                        <div class="absolute -top-5 -right-3 sm:-right-5 bg-gradient-to-br from-emerald-500 to-teal-600 text-white px-4 py-2 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 rotate-2">
+                            <i class="fa-solid fa-certificate"></i>
+                            <span>Trustful Service</span>
+                        </div>
+
+                        <!-- Clean SVG Illustration of Pure RO Water System -->
+                        <div class="bg-gradient-to-b from-aqua-50 to-white rounded-2xl p-6 mb-6 flex flex-col items-center justify-center border border-aqua-100/80">
+                            <svg class="w-32 h-32 sm:w-36 sm:h-36 text-aqua-600" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="60" cy="60" r="54" fill="#E0F2FE"/>
+                                <path d="M60 22C60 22 34 52.5 34 71C34 85.3594 45.6406 97 60 97C74.3594 97 86 85.3594 86 71C86 52.5 60 22 60 22Z" fill="url(#waterGrad)"/>
+                                <path d="M46 72C46 79.732 52.268 86 60 86" stroke="white" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+                                <circle cx="72" cy="56" r="3.5" fill="white" fill-opacity="0.8"/>
+                                <defs>
+                                    <linearGradient id="waterGrad" x1="34" y1="22" x2="86" y2="97" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#38BDF8"/>
+                                        <stop offset="1" stop-color="#0284C7"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <p class="font-display font-bold text-slate-800 text-lg mt-2">Pure &amp; Safe Drinking Water</p>
+                            <p class="text-xs text-slate-500 text-center mt-1">All Brands Domestic &amp; Commercial RO Systems</p>
+                        </div>
+
+                        <!-- Owner & Direct Contact Box -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-aqua-100 text-aqua-700 flex items-center justify-center font-display font-bold text-lg">
+                                        SH
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 font-medium">Owner &amp; Lead Technician</p>
+                                        <p class="font-display font-bold text-slate-900 text-base">Somnath Hushare</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-aqua-100 text-aqua-800 text-xs font-semibold">Verified</span>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between text-sm">
+                                <span class="text-slate-600 font-medium">Direct Helpline:</span>
+                                <a href="tel:xxxxxxx" class="font-bold text-aqua-700 hover:text-aqua-800 text-base">xxxxxxx</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Services Grid Section -->
+    <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-aqua-600 font-bold text-xs sm:text-sm uppercase tracking-wider">What We Do</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-2 mb-4">
+                    Complete RO Water Purifier Services
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    From emergency leakage fixes to brand-new RO machine installations, Mauli Enterprise delivers dependable solutions right at your home.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-aqua-50 text-aqua-600 flex items-center justify-center text-2xl mb-5 border border-aqua-100">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">
+                            RO Filter Repairing
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Expert diagnosis and repair for low water flow, bad taste, motor/pump issues, SMPS power faults, and water leakage across all RO brands.
+                        </p>
+                    </div>
+                    <a href="#book-service" onclick="selectService('RO Filter Repairing')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-aqua-600 hover:text-aqua-700 group">
+                        <span>Book Repair</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-5 border border-sky-100">
+                            <i class="fa-solid fa-faucet-drip"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">
+                            RO Machine Sales &amp; Installation
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Supply and neat wall-mount installation of new RO+UV+UF+TDS water purifiers tailored to your local water hardness level.
+                        </p>
+                    </div>
+                    <a href="#book-service" onclick="selectService('New RO Machine Sales & Installation')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-aqua-600 hover:text-aqua-700 group">
+                        <span>Enquire New RO</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5 border border-emerald-100">
+                            <i class="fa-solid fa-house-chimney-medical"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">
+                            Doorstep Home Service Repairing
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            No need to uninstall or carry your purifier anywhere. Our technician visits your home promptly with tools and genuine spares.
+                        </p>
+                    </div>
+                    <a href="#book-service" onclick="selectService('Doorstep Home Service Repairing')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-aqua-600 hover:text-aqua-700 group">
+                        <span>Request Home Visit</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-5 border border-indigo-100">
+                            <i class="fa-solid fa-filter-circle-dollar"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">
+                            Water Purifier Maintenance &amp; AMC
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Timely sediment filter, carbon filter, RO membrane replacement, and TDS calibration so your family always drinks pure water.
+                        </p>
+                    </div>
+                    <a href="#book-service" onclick="selectService('Filter Replacement & Maintenance')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-aqua-600 hover:text-aqua-700 group">
+                        <span>Schedule Maintenance</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. "Why Choose Mauli Enterprise" Section -->
+    <section id="why-us" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <div class="lg:col-span-5">
+                    <span class="text-aqua-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Why Choose Us</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-2 mb-4">
+                        Built on Trust, Honesty &amp; Quality Work
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        At <strong class="text-slate-800">Mauli Enterprise</strong>, we believe clean water is a basic necessity. We never recommend unnecessary part replacements—only transparent pricing and <strong class="text-aqua-700">trustful work</strong> that keeps customers coming back.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-white border border-aqua-100 shadow-sm">
+                        <p class="italic text-slate-700 text-sm sm:text-base">
+                            "Customer satisfaction and pure water for every home is our top priority. Call us anytime for honest advice and fast RO service."
+                        </p>
+                        <div class="mt-3 flex items-center gap-2.5">
+                            <span class="w-8 h-0.5 bg-aqua-600"></span>
+                            <span class="font-display font-bold text-slate-900 text-sm">Somnath Hushare, Owner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Pillar 1 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">100% Trustful Work</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Honest fault checking in front of you with clear upfront charges and zero hidden costs.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-aqua-100 text-aqua-700 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Experienced Technician</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Personal attention and skilled servicing led directly by Somnath Hushare for lasting performance.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Fast Home Service</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Quick doorstep response so your household never runs out of clean drinking water.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Genuine Spare Parts</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            High-grade RO membranes, cartridges, pumps, and fittings for safe TDS levels and durability.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive "Book a Home Service" Section -->
+    <section id="book-service" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-aqua-900 via-aqua-800 to-slate-900 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Contact Info Side -->
+                    <div class="lg:col-span-5 p-8 sm:p-10 text-white flex flex-col justify-between bg-aqua-900/40">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-aqua-700/70 text-aqua-100 text-xs font-semibold mb-4">
+                                Doorstep Support
+                            </span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-3">
+                                Book a Home Service
+                            </h2>
+                            <p class="text-aqua-100/90 text-sm sm:text-base leading-relaxed mb-8">
+                                Fill out the quick form or call us directly. We will get back to you promptly to confirm your home visit.
+                            </p>
+
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-aqua-700/60 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-user-tie text-aqua-200"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-aqua-200 uppercase tracking-wider font-semibold">Owner</p>
+                                        <p class="font-bold text-base">Somnath Hushare</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-aqua-700/60 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-phone text-aqua-200"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-aqua-200 uppercase tracking-wider font-semibold">Contact Number</p>
+                                        <a href="tel:xxxxxxx" class="font-bold text-lg hover:text-aqua-200 transition-colors">xxxxxxx</a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-aqua-700/60 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-clock text-aqua-200"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-aqua-200 uppercase tracking-wider font-semibold">Service Hours</p>
+                                        <p class="font-medium text-sm text-aqua-50">Mon – Sun: 8:00 AM – 9:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-aqua-700/60">
+                            <a href="https://wa.me/xxxxxxx?text=Hello%20Somnath%20ji,%20I%20would%20like%20to%20book%20RO%20service%20from%20Mauli%20Enterprise." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-md">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Quick WhatsApp Booking</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Form Side -->
+                    <div class="lg:col-span-7 bg-white p-8 sm:p-10">
+                        <form id="service-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="customer-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Name *</label>
+                                    <input type="text" id="customer-name" name="name" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-aqua-500 focus:border-aqua-500 transition-all">
+                                </div>
+                                <div>
+                                    <label for="customer-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile Number *</label>
+                                    <input type="tel" id="customer-phone" name="phone" required placeholder="Enter your phone number" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-aqua-500 focus:border-aqua-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service-type" class="block text-sm font-semibold text-slate-700 mb-1.5">Service Needed *</label>
+                                <select id="service-type" name="service" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-aqua-500 focus:border-aqua-500 transition-all">
+                                    <option value="RO Filter Repairing">RO Filter Repairing</option>
+                                    <option value="New RO Machine Sales & Installation">New RO Machine Sales &amp; Installation</option>
+                                    <option value="Doorstep Home Service Repairing">Doorstep Home Service Repairing</option>
+                                    <option value="Filter Replacement & Maintenance">Filter Replacement &amp; Maintenance (AMC)</option>
+                                    <option value="Other RO Issue">Other RO Water Purifier Issue</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="customer-address" class="block text-sm font-semibold text-slate-700 mb-1.5">Address / Issue Details *</label>
+                                <textarea id="customer-address" name="address" rows="3" required placeholder="Enter your area/address and briefly describe the RO issue..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-aqua-500 focus:border-aqua-500 transition-all"></textarea>
+                            </div>
+
+                            <!-- Inline Validation Message Box -->
+                            <div id="form-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <span>Please fill in your name, phone number, and address details.</span>
+                            </div>
+
+                            <button type="submit" class="w-full bg-aqua-600 hover:bg-aqua-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-aqua-600/20 transition-all active:scale-[0.99] flex items-center justify-center gap-2 text-base">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Confirm Home Service Request</span>
+                            </button>
+                        </form>
+
+                        <!-- Instant Confirmation Feedback Panel (Hidden until submitted) -->
+                        <div id="confirmation-box" class="hidden text-center py-6 space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-slate-900">
+                                Service Request Received!
+                            </h3>
+                            <p id="confirmation-details" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                                Thank you! Your request has been logged for <strong>Mauli Enterprise</strong>.
+                            </p>
+                            <div class="bg-aqua-50 border border-aqua-200 rounded-2xl p-4 max-w-md mx-auto text-sm text-aqua-900">
+                                For urgent doorstep assistance, call <strong>Somnath Hushare</strong> directly at <a href="tel:xxxxxxx" class="underline font-bold">xxxxxxx</a>.
+                            </div>
+                            <div class="pt-2">
+                                <button type="button" id="reset-form-btn" class="text-sm font-semibold text-aqua-600 hover:text-aqua-800 underline">
+                                    Book Another Service
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-aqua-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            Mauli <span class="text-aqua-400">Enterprise</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Your trusted local specialist for RO filter repairing, new RO machine installation, and doorstep home water purifier servicing.
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-aqua-300 border border-slate-700">
+                        <i class="fa-solid fa-check-circle"></i> Our Service: Trustful Work
+                    </span>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Our Services</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#services" class="hover:text-aqua-400 transition-colors">RO Filter Repairing</a></li>
+                        <li><a href="#services" class="hover:text-aqua-400 transition-colors">New RO Machine &amp; Filter Sales</a></li>
+                        <li><a href="#services" class="hover:text-aqua-400 transition-colors">Home Service Repairing</a></li>
+                        <li><a href="#services" class="hover:text-aqua-400 transition-colors">RO Maintenance &amp; Filter Change</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Contact Details</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-user text-aqua-400 w-4"></i>
+                            <span>Owner: <strong class="text-white">Somnath Hushare</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-aqua-400 w-4"></i>
+                            <span>Contact No: <a href="tel:xxxxxxx" class="font-bold text-white hover:text-aqua-400">xxxxxxx</a></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-clock text-aqua-400 w-4"></i>
+                            <span>Open All Days: 8:00 AM – 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year">2026</span> Mauli Enterprise. All Rights Reserved.</p>
+                <p>Managed by <span class="text-slate-400 font-medium">Somnath Hushare</span> • Trustful Work</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Home Service Booking Form Handling
+            const serviceForm = document.getElementById('service-form');
+            const formError = document.getElementById('form-error');
+            const confirmationBox = document.getElementById('confirmation-box');
+            const confirmationDetails = document.getElementById('confirmation-details');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            serviceForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('customer-name').value.trim();
+                const phone = document.getElementById('customer-phone').value.trim();
+                const service = document.getElementById('service-type').value;
+                const address = document.getElementById('customer-address').value.trim();
+
+                if (!name || !phone || !address) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+
+                // Show friendly instant confirmation
+                confirmationDetails.innerHTML = `
+                    Thank you, <strong class="text-slate-900">${escapeHTML(name)}</strong>! Your request for 
+                    <strong class="text-aqua-700">${escapeHTML(service)}</strong> has been recorded. 
+                    We will contact you on <strong class="text-slate-900">${escapeHTML(phone)}</strong> shortly.
+                `;
+
+                serviceForm.classList.add('hidden');
+                confirmationBox.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                serviceForm.reset();
+                confirmationBox.classList.add('hidden');
+                serviceForm.classList.remove('hidden');
+            });
+        });
+
+        // Pre-select service when clicking a service card link
+        function selectService(serviceName) {
+            const selectEl = document.getElementById('service-type');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+        }
+
+        // Prevent XSS in confirmation message
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
